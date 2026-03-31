@@ -1,0 +1,10 @@
+# workspace/.gitignore
+generated_images/
+materials/
+audio/
+video-output/
+venv/
+__pycache__/
+*.pyc
+.vscode/
+.idea/

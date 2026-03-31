@@ -1,0 +1,6 @@
+file '/Users/tiechenglong/.openclaw/workspace/generated_images/20260323155225/001.png'
+duration 3.348
+file '/Users/tiechenglong/.openclaw/workspace/generated_images/20260323155225/002.png'
+duration 4.596
+file '/Users/tiechenglong/.openclaw/workspace/generated_images/20260323155225/003.png'
+duration 6.656
