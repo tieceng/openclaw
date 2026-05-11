@@ -303,7 +303,7 @@ def split_text_by_llm(text: str, style: str = None, include_modern: bool = True)
         }], display_text
 
 
-def generate_image_from_prompt(prompt_text: str, display_text: str = None, size: str = "1440x2560",
+def generate_image_from_prompt(prompt_text: str, display_text: str = None,
                                character_description: str = None, style: str = None,
                                shot_type: str = None) -> str:
     """
@@ -312,7 +312,6 @@ def generate_image_from_prompt(prompt_text: str, display_text: str = None, size:
     Args:
         prompt_text (str): 场景描述提示词
         display_text (str): 要在图片上显示的文案（由大模型生成）
-        size (str): 图片尺寸，默认为 "1440x2560" (9:16比例)
         character_description (str): 形象描述，如果提供则加入到 prompt 中
         style (str): 图片风格描述，"guochao" 表示国潮风格，None 表示默认 3D 渲染风格
         shot_type (str): 分镜类型，用于针对性调整 prompt
@@ -321,6 +320,7 @@ def generate_image_from_prompt(prompt_text: str, display_text: str = None, size:
         str: 生成的图片 URL
     """
     try:
+        size = "1440x2560"
         logger.info(f"开始生成图片，尺寸: {size}")
         logger.info(f"分镜类型: {shot_type} | 场景描述: {prompt_text}")
         if character_description:
@@ -428,14 +428,13 @@ def create_output_directory() -> str:
     return output_dir
 
 
-def generate_images_from_text(text: str, size: str = "1440x2560", character_description: str = None,
+def generate_images_from_text(text: str, character_description: str = None,
                               style: str = None, include_modern: bool = True) -> list:
     """
     根据文案生成颠覆认知分镜图片的主函数
 
     Args:
         text (str): 输入的文案内容（成语/故事/典故/历史事件等）
-        size (str): 图片尺寸，默认为 "1440x2560"
         character_description (str): 形象描述
         style (str): 图片风格描述，"guochao" 表示国潮风格，None 表示默认 3D 渲染风格
         include_modern (bool): 是否包含第五张"现代映射"图，默认 True
@@ -497,7 +496,6 @@ def generate_images_from_text(text: str, size: str = "1440x2560", character_desc
             image_url = generate_image_from_prompt(
                 scene_description,
                 display_text=display_text,
-                size=size,
                 character_description=character_description,
                 style=style,
                 shot_type=shot_type
@@ -582,12 +580,6 @@ def main():
     )
 
     parser.add_argument(
-        '-s', '--size',
-        default='1440x2560',
-        help='图片尺寸，默认为 1440x2560 (9:16比例)'
-    )
-
-    parser.add_argument(
         '-i', '--interactive',
         action='store_true',
         help='交互模式，从标准输入读取文案'
@@ -651,7 +643,6 @@ def main():
 
     generated_files = generate_images_from_text(
         text.strip(),
-        size=args.size,
         character_description=args.character_description,
         style=args.style,
         include_modern=include_modern

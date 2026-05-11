@@ -76,7 +76,6 @@ python3 scripts/text_to_images.py [OPTIONS] TEXT
 |------|------|--------|
 | `TEXT` | 要转换为分镜图片的文案内容 | — |
 | `-t, --text TEXT` | 文案内容的另一种输入方式 | — |
-| `-s, --size SIZE` | 图片尺寸 | `1440x2560` |
 | `-i, --interactive` | 交互模式，从标准输入读取文案 | — |
 | `-c, --character DESC` | 形象描述，指定图片中人物外观特征 | — |
 | `--style STYLE` | 图片风格描述（在 3D 渲染基础上叠加，如：赛博朋克风格、极简风格等） | 3D 渲染风格 |
